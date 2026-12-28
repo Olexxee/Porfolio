@@ -8,13 +8,14 @@
 - A public demo, source repository, and case study are distinct evidence channels.
 
 ## Architecture
-- Next.js App Router, React, TypeScript, PostgreSQL, and Prisma.
+- Next.js App Router, React, TypeScript, PostgreSQL, Prisma 7, and Better Auth.
 - Keep one deployable application; do not introduce a separate Express API without a demonstrated need.
 - Dependency flow: route/controller -> validator -> service -> repository/database.
 - Services own content and domain rules. Database code owns persistence and transaction boundaries.
 - Keep database access server-only. Never import Prisma or privileged environment variables into client components.
 - Keep admin writes behind authentication, owner authorization, and server-side validation.
-- No public registration, visitor accounts, comments, or newsletter features.
+- GitHub OAuth is restricted by immutable GitHub user ID. No public registration or password login.
+- Runtime database credentials must use a least-privilege read/write role. Migration credentials remain separate.
 
 ## UI
 - Follow docs/design/visual-direction.md.
@@ -27,5 +28,6 @@
 - Audit before modifying existing behaviour.
 - Run lint, type-check, tests, and production build before calling a change verified.
 - Keep database migrations versioned and review SQL before applying them.
+- Preview migrations may target only the dedicated Neon preview branch.
 - Never commit secrets, local environment files, generated Prisma output, or database credentials.
 - Update README and phase documentation when architecture or delivery status changes.

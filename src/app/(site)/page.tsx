@@ -9,7 +9,6 @@ const approach = [
   { number: "02", title: "Make boundaries explicit", body: "Separate validation, application rules, persistence, and external integrations so behaviour remains testable and understandable." },
   { number: "03", title: "Verify what ships", body: "Use tests, deployment evidence, and clear status reporting. A successful build is not the same as an accepted user journey." }
 ];
-
 const capabilities = [
   { title: "Backend systems", skills: "Node.js · Express · Python · FastAPI · REST APIs" },
   { title: "Data and persistence", skills: "PostgreSQL · Prisma · SQLAlchemy · schema design" },
@@ -43,7 +42,6 @@ export default function HomePage() {
           </div>
         </Reveal>
       </section>
-
       <section aria-labelledby="work-title" className="section" id="work">
         <Reveal>
           <div className="section-heading">
@@ -58,7 +56,6 @@ export default function HomePage() {
           {projects.map((project, index) => <Reveal delay={index * 70} key={project.slug}><ProjectRow project={project} /></Reveal>)}
         </div>
       </section>
-
       <section aria-labelledby="approach-title" className="section" id="approach">
         <Reveal>
           <div className="section-heading">
@@ -72,16 +69,11 @@ export default function HomePage() {
         <div className="approach-grid">
           {approach.map((item, index) => (
             <Reveal delay={index * 80} key={item.number}>
-              <article className="approach-item">
-                <span className="approach-number">{item.number}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
+              <article className="approach-item"><span className="approach-number">{item.number}</span><h3>{item.title}</h3><p>{item.body}</p></article>
             </Reveal>
           ))}
         </div>
       </section>
-
       <section aria-labelledby="capabilities-title" className="section">
         <Reveal>
           <div className="section-heading">
@@ -100,30 +92,19 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
       <section aria-labelledby="about-title" className="section" id="about">
         <Reveal>
           <div className="about-layout">
             <div className="section-index">04 / About</div>
-            <div>
-              <h2 className="section-heading-title" id="about-title">Engineering beyond the happy path.</h2>
-              <p className="about-copy">{site.about}</p>
-            </div>
+            <div><h2 className="section-heading-title" id="about-title">Engineering beyond the happy path.</h2><p className="about-copy">{site.about}</p></div>
           </div>
         </Reveal>
       </section>
-
       <section aria-labelledby="contact-title" className="section" id="contact">
         <Reveal>
           <div className="contact-panel">
-            <div>
-              <p className="eyebrow">Contact</p>
-              <h2 id="contact-title">Have a problem worth solving?</h2>
-              <p>Explore the source, review the case studies, or reach out through GitHub.</p>
-            </div>
-            <a className="button-primary" href={site.githubUrl} rel="noreferrer" target="_blank">
-              Connect on GitHub <span aria-hidden="true" className="button-arrow">↗</span>
-            </a>
+            <div><p className="eyebrow">Contact</p><h2 id="contact-title">Have a problem worth solving?</h2><p>Explore the source, review the case studies, or reach out through GitHub.</p></div>
+            <a className="button-primary" href={site.githubUrl} rel="noreferrer" target="_blank">Connect on GitHub <span aria-hidden="true" className="button-arrow">↗</span></a>
           </div>
         </Reveal>
       </section>

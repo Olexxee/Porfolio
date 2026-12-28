@@ -1,16 +1,16 @@
 # Olexxee — Engineering Portfolio
 
-A backend-focused software engineering portfolio with evidence-led project case studies and a private owner-only content-management area.
+A backend-focused engineering portfolio with evidence-led case studies and a private owner-only content-management area.
 
 ## Technology
 - Next.js App Router, React, and TypeScript
-- Tailwind CSS 4 with a project-specific design system
-- PostgreSQL on Neon
-- Prisma ORM
-- Better Auth with GitHub OAuth and a single-owner identity allowlist
+- Tailwind CSS 4 and a project-specific design system
+- PostgreSQL on Neon with separate preview and production branches
+- Prisma ORM 7 with the Neon serverless driver adapter
+- Better Auth with GitHub OAuth and an immutable GitHub user-ID allowlist
 - Vercel for application hosting and deployment
 
-The public site and CMS are one application. Public pages read published project content; admin mutations are authenticated, validated on the server, and handled through service and persistence layers. There is no separate Express API.
+The public site and CMS are one application. Public pages expose published content only. Admin mutations are authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
 
 ## Product and architecture documentation
 - [Information architecture](docs/architecture/information-architecture.md)
@@ -29,7 +29,30 @@ npm run dev
 
 Open http://localhost:3000.
 
-The initial public UI uses a reviewed provisional project-content module. The database schema and protected CMS are being implemented in the next phase; do not treat the admin foundation as complete.
+Set DATABASE_URL to the Neon pooled runtime connection and DIRECT_URL to the direct connection used by Prisma CLI. Keep all secrets in environment variables; never commit .env files.
+
+## Database
+- Prisma schema: prisma/schema.prisma
+- Prisma 7 CLI config: prisma7.config.ts
+- Create a development migration with npm run db:migrate:dev.
+- Apply committed migrations with npm run db:migrate:deploy.
+- Generate the client with npm run db:generate.
+
+The Vercel preview build applies pending migrations only to the isolated Neon preview branch. Production migrations will use a separate reviewed deployment step.
+
+## Authentication
+The admin area uses GitHub OAuth. Only the GitHub account whose immutable numeric ID matches ADMIN_GITHUB_ID can sign in. Email/password login and public registration are disabled.
+
+Required server environment variables:
+- BETTER_AUTH_URL
+- BETTER_AUTH_SECRET
+- GITHUB_CLIENT_ID
+- GITHUB_CLIENT_SECRET
+- ADMIN_GITHUB_ID
+- DATABASE_URL
+- DIRECT_URL
+
+The GitHub OAuth callback is /api/auth/callback/github. Configure the OAuth application with the exact deployed origin before enabling sign-in.
 
 ## Quality checks
 ```bash
@@ -40,7 +63,7 @@ npm run build
 ```
 
 ## Deployment
-The Vercel project is connected to this repository. Preview deployments are protected by Vercel Authentication. Production environment variables and the public domain will be finalized after the CMS, authentication, and database migrations are verified.
+The Vercel project is connected to this repository. Preview deployments are protected by Vercel Authentication. The production database and public domain will be enabled after the CMS, authentication, and migrations are verified.
 
 ## Content integrity
 A deployment URL, source repository, and case study are distinct evidence channels. A working frontend does not prove that every backend workflow is complete. Public copy must reflect verified source, tests, deployment access, and the author's actual contribution.

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
@@ -31,13 +29,7 @@ export const viewport: Viewport = { themeColor: "#F6F7F9", colorScheme: "light" 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={geist.variable + " " + geistMono.variable}>
-        <div className="site-frame">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </div>
-      </body>
+      <body className={geist.variable + " " + geistMono.variable}>{children}</body>
     </html>
   );
 }
