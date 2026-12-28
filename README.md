@@ -7,10 +7,10 @@ A backend-focused engineering portfolio with evidence-led case studies and a pri
 - Tailwind CSS 4 and a project-specific design system
 - PostgreSQL on Neon with separate preview and production branches
 - Prisma ORM 7 with the Neon serverless driver adapter
-- Better Auth with GitHub OAuth and an immutable GitHub user-ID allowlist
+- Better Auth with GitHub OAuth and a single-owner identity allowlist
 - Vercel for application hosting and deployment
 
-The public site and CMS are one application. Public pages expose published content only. Admin mutations are authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
+The public site and CMS are one application. Public pages are being moved to published database content. Admin mutations are designed to be authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
 
 ## Product and architecture documentation
 - [Information architecture](docs/architecture/information-architecture.md)
@@ -21,13 +21,7 @@ The public site and CMS are one application. Public pages expose published conte
 ## Local development
 Requirements: Node.js 24.x and npm.
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Open http://localhost:3000.
+Install dependencies with npm install, copy .env.example to .env, then run npm run dev. Open http://localhost:3000.
 
 Set DATABASE_URL to the Neon pooled runtime connection and DIRECT_URL to the direct connection used by Prisma CLI. Keep all secrets in environment variables; never commit .env files.
 
@@ -41,26 +35,14 @@ Set DATABASE_URL to the Neon pooled runtime connection and DIRECT_URL to the dir
 The Vercel preview build applies pending migrations only to the isolated Neon preview branch. Production migrations will use a separate reviewed deployment step.
 
 ## Authentication
-The admin area uses GitHub OAuth. Only the GitHub account whose immutable numeric ID matches ADMIN_GITHUB_ID can sign in. Email/password login and public registration are disabled.
+The admin area uses GitHub OAuth. Only the GitHub account whose immutable numeric ID matches ADMIN_GITHUB_ID is permitted. Email/password login and public registration are disabled.
 
-Required server environment variables:
-- BETTER_AUTH_URL
-- BETTER_AUTH_SECRET
-- GITHUB_CLIENT_ID
-- GITHUB_CLIENT_SECRET
-- ADMIN_GITHUB_ID
-- DATABASE_URL
-- DIRECT_URL
+Required server environment variables: BETTER_AUTH_URL, BETTER_AUTH_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ADMIN_GITHUB_ID, DATABASE_URL, and DIRECT_URL.
 
-The GitHub OAuth callback is /api/auth/callback/github. Configure the OAuth application with the exact deployed origin before enabling sign-in.
+The GitHub OAuth callback is /api/auth/callback/github. Configure the OAuth application with the exact deployed origin before enabling sign-in. The authentication code is present, but OAuth credentials and end-to-end login verification remain pending.
 
 ## Quality checks
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+Run npm run lint, npm run typecheck, npm test, and npm run build.
 
 ## Deployment
 The Vercel project is connected to this repository. Preview deployments are protected by Vercel Authentication. The production database and public domain will be enabled after the CMS, authentication, and migrations are verified.

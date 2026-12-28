@@ -21,10 +21,11 @@ export const projects: PortfolioProject[] = [
     title: "Logistic Hub",
     category: "Logistics platform",
     status: "In progress",
-    summary: "A logistics platform designed around parcel delivery, multi-leg routing, partner operations, and hub-assisted fulfilment.",
-    technologies: ["Node.js", "Express 5", "PostgreSQL", "Prisma", "React", "TypeScript", "Vercel"],
+    summary: "A logistics platform for parcel delivery and multi-leg operations across customers, drivers, transport partners, and hubs.",
+    technologies: ["Node.js 22", "Express 5", "PostgreSQL", "Prisma 6", "React", "TypeScript", "Vercel"],
     links: [
       { label: "Customer deployment", href: "https://logistichub-ten.vercel.app", kind: "deployment" },
+      { label: "Operations deployment", href: "https://logistic-frontend-peach.vercel.app", kind: "deployment" },
       { label: "Backend source", href: "https://github.com/Olexxee/Logistic-Hub", kind: "source" },
       { label: "Customer frontend", href: "https://github.com/Olexxee/logistichub", kind: "source" },
       { label: "Operations frontend", href: "https://github.com/Olexxee/logistic-frontend", kind: "source" }
@@ -32,18 +33,18 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         heading: "Product context",
-        body: "Logistic Hub is being developed as a Nigeria-focused logistics product. Its scope includes parcel delivery and operational workflows that span customers, partners, drivers, and hubs. The customer and operations experiences live in separate frontend repositories and communicate with a shared backend."
+        body: "The backend README defines a Nigeria-focused logistics platform covering parcel delivery, inter-state shipments, and passenger rides. The customer experience and operational workspaces live in separate frontend repositories. The backend remains authoritative for authorization, domain rules, persistence, and operational services."
       },
       {
         heading: "Engineering focus",
-        body: "The backend models delivery plans as potentially multi-leg journeys rather than treating a booking as a single dispatch. The inspected source includes route resolution for hub-assisted journeys and custody checks that validate the active state of parties involved in a handoff. These boundaries matter because route planning, assignment, and custody are related but different domain concerns."
+        body: "The source-backed lifecycle audit distinguishes ParcelBooking, DeliveryLeg, DriverAssignment, PartnerDeliveryAssignment, PaymentAttempt, and CustodyHandover as separate aggregates. A booking can span multiple executable legs, and assignment is not the same as custody. This separation is important for partner handoffs, hub intake and release, and delivery completion."
       },
       {
         heading: "System shape",
-        body: "The inspected repositories use an Express and Prisma backend with PostgreSQL, alongside separate React and TypeScript customer and operational applications. Vercel has successful production deployment records for the two frontend projects. Deployment readiness is recorded separately from workflow acceptance."
+        body: "The backend uses Node.js ES modules, Express 5, PostgreSQL, and Prisma 6. The customer frontend uses React, TypeScript, Vite, and React Router; the separate operational frontend serves Admin, Driver Hub, Support, Partner, and Hub workspaces. The two frontend projects have Vercel production deployment records in READY state."
       }
     ],
-    currentLimitations: "The product is still under active development. The inspected frontend documentation does not establish that all parcel journeys have passed end-to-end acceptance, and passenger ride booking is not presented as implemented. The deployment links should be treated as application deployments, not proof that every workflow is complete."
+    currentLimitations: "The product remains in active development. Vercel deployment readiness does not establish that customer booking, partner execution, custody, and financial workflows have passed end-to-end acceptance. Passenger rides are part of the documented product scope but are not presented here as a verified bookable workflow."
   },
   {
     slug: "keplex-academy",
@@ -51,7 +52,7 @@ export const projects: PortfolioProject[] = [
     title: "Keplex Academy",
     category: "Education and registration",
     status: "In progress",
-    summary: "A programme registration platform with payment verification, guardian authorization, and post-registration onboarding workflows.",
+    summary: "A registration and training platform with guarded enrolment, payment reconciliation, and post-registration onboarding workflows.",
     technologies: ["Node.js", "Express", "PostgreSQL", "Prisma", "Zod", "Paystack", "Vercel"],
     links: [
       { label: "Application deployment", href: "https://kpxacademy.com.ng", kind: "deployment" },
@@ -61,46 +62,45 @@ export const projects: PortfolioProject[] = [
     sections: [
       {
         heading: "Product context",
-        body: "Keplex Academy supports programme information and student registration. The inspected backend includes registration, payment, consent, and post-payment onboarding concerns rather than treating registration as a single form submission."
+        body: "The backend supports user registration, authentication, training programmes, course enrolment, payments, notifications, and protected administrative operations. Registration is treated as a business lifecycle rather than a single form submission."
       },
       {
         heading: "Engineering focus",
-        body: "The registration service validates age-related requirements and guardian details for minors, records consent evidence, and controls duplicate or unresolved payment re-entry. The email outbox service queues deduplicated guardian-verification and onboarding messages. The repository also contains tests covering registration lifecycle and payment-related behaviour."
+        body: "The registration recovery design enforces one active registration per normalized programme/email identity, preserves historical registration and payment records, and blocks a new attempt while an earlier payment outcome remains unresolved or financially settled. PostgreSQL uniqueness and transaction-scoped advisory locking protect concurrent creation. Paystack webhooks verify the raw-body HMAC signature and reconcile provider state server-side; partial refunds are not incorrectly treated as full reversals."
       },
       {
         heading: "System shape",
-        body: "The backend is built with Node.js, Express, PostgreSQL, Prisma, and Zod. The application deployment is hosted on Vercel and uses the Academy's custom domain. The backend source is public and can be inspected independently of the deployed interface."
+        body: "The backend uses Node.js, Express, Prisma, PostgreSQL, and Zod with separate route, validation, controller, service, and database responsibilities. Its email outbox has tests for distinct job claims, retry scheduling, dead-letter handling, and stale-job recovery. The frontend is a separate React and TypeScript application deployed through Vercel."
       }
     ],
-    currentLimitations: "The Vercel deployment record is READY, but the current end-to-end registration and payment journey still needs browser verification before this can be described as a fully accepted live product. Payment mode and operational status must be stated accurately."
+    currentLimitations: "The custom domain has a Vercel production deployment record in READY state, but that alone does not prove the current registration and payment journey has passed browser acceptance. The Academy's payment mode and legal-publication readiness must be described accurately; this portfolio does not claim live payment processing."
   },
   {
-    slug: "lovechat",
+    slug: "lovechat-backend",
     number: "03",
-    title: "LoveChat",
-    category: "Real-time messaging",
+    title: "LoveChat backend",
+    category: "Messaging backend prototype",
     status: "Experimental",
-    summary: "A private two-person messaging application exploring durable message history, real-time delivery, and reconnect recovery.",
-    technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Expo", "React Native"],
+    summary: "A FastAPI backend prototype for a private two-person messaging app, focused on idempotent sends, durable delivery events, and reconnect recovery.",
+    technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Alembic", "WebSockets"],
     links: [
-      { label: "Backend source", href: "https://github.com/Olexxee/love-chat-backend", kind: "source" },
-      { label: "Mobile client source", href: "https://github.com/Olexxee/lovechat", kind: "source" }
+      { label: "Backend source", href: "https://github.com/Olexxee/love-chat-backend", kind: "source" }
     ],
     sections: [
       {
         heading: "Product context",
-        body: "LoveChat is a private messaging application with a mobile client and a FastAPI backend. Its inspected backend documentation describes relationship-scoped conversations, message history, real-time delivery, read receipts, and attachment handling."
+        body: "The backend repository describes a private two-person messaging application. This case study is intentionally limited to the backend; the associated Expo repository still has its starter-template README and is not evidence of a completed mobile client."
       },
       {
         heading: "Engineering focus",
-        body: "The backend source includes conversation authorization checks, client-message idempotency, persisted delivery events, and a WebSocket connection manager. The design separates durable message history from real-time delivery so a reconnecting client can recover events rather than relying only on an active socket."
+        body: "The message service accepts a client_message_id for retry-safe message creation and persists delivery events alongside message, read, and delete operations. Event ID allocation locks the conversation row, providing an ordered recovery cursor. The WebSocket route authenticates the connection and verifies conversation access before processing message actions."
       },
       {
         heading: "System shape",
-        body: "The backend uses FastAPI, SQLAlchemy, PostgreSQL, Alembic, and Cloudinary-related integration packages. The mobile repository is an Expo application with chat and relationship-related screens, but its README remains the Expo starter template."
+        body: "The backend uses FastAPI, SQLAlchemy, PostgreSQL, and Alembic. Its tests exercise paginated message history, persisted delivery-event ordering, read receipts, and deletion events. Durable history and event replay are treated separately from the transient WebSocket connection."
       }
     ],
-    currentLimitations: "No verified public web demo or mobile distribution link was found in the Vercel inventory. The mobile client's current end-to-end state and the author's exact contribution need further verification before this is presented as a completed product."
+    currentLimitations: "No verified public deployment is available. The associated mobile repository is still an Expo starter project, so this is presented as an experimental backend prototype rather than a completed end-to-end messaging product."
   }
 ];
 
