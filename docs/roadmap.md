@@ -41,10 +41,10 @@
 ## Phase 3 — Portfolio content management
 - [x] Model projects, technologies, media references, and publication state.\n- [x] Seed provisional projects as published only in the protected preview database, without overwriting owner edits.
 - [x] Implement project create, edit, archive, publish, and unpublish workflows through protected API routes and an admin editor.\n- [x] Add project ordering fields to the editor; bulk drag-and-drop ordering remains open.
-- [ ] Implement site profile and contact/social-link editing.
-- [ ] Validate all input on the server with Zod.
+- [x] Implement site profile and contact/social-link editing.
+- [x] Validate all input on the server with Zod.
 - [x] Keep public read queries restricted to published, non-archived content.
-- [ ] Add cache invalidation/revalidation after publication changes.
+- [ ] Add cache invalidation/revalidation after publication changes and verify it in the browser.
 - [ ] Verify authorization, validation, and publication-boundary tests.
 
 **Exit criteria:** owner can safely manage portfolio content without editing source files; public visitors see published content only.
@@ -53,8 +53,8 @@
 - [x] Build responsive navigation and initial page shell.
 - [x] Implement hero, selected work, engineering approach, skills, about, and contact sections.
 - [x] Build initial case-study routes for the audited project candidates.
-- [ ] Connect public pages to published database content.
-- [ ] Replace provisional static content with approved CMS content.
+- [x] Connect public pages to published database content.
+- [x] Replace public project fixtures with database-backed preview records; preview seed does not overwrite owner edits.
 - [ ] Verify responsive layouts, metadata, image optimization, accessibility, and performance.
 
 **Exit criteria:** public site is database-backed, accurate, responsive, and contains no unapproved placeholder claims.

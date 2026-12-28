@@ -10,10 +10,11 @@ A backend-focused engineering portfolio with evidence-led case studies and a pri
 - Better Auth with GitHub OAuth and a single-owner identity allowlist
 - Vercel for application hosting and deployment
 
-The public site and CMS are one application. Public pages read published database content; admin mutations are authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
+The public site and CMS are one application. Public pages read published database content. Admin mutations are authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
 
 ## Product and architecture documentation
 - [Information architecture](docs/architecture/information-architecture.md)
+- [Content management architecture](docs/architecture/content-management.md)
 - [Editorial engineering visual direction](docs/design/visual-direction.md)
 - [Project evidence and deployment inventory](docs/content/project-evidence-inventory.md)
 - [Delivery roadmap](docs/roadmap.md)
@@ -32,7 +33,14 @@ Set DATABASE_URL to the Neon pooled runtime connection and DIRECT_URL to the dir
 - Apply committed migrations with npm run db:migrate:deploy.
 - Generate the client with npm run db:generate.
 
-The Vercel preview build applies pending migrations only to the isolated Neon preview branch. Production migrations will use a separate reviewed deployment step.
+The Vercel preview build applies pending migrations and seeds provisional portfolio content only on the isolated Neon preview branch. Production migrations use a separate reviewed release step.
+
+## Content management
+- /admin — dashboard
+- /admin/projects — create and manage project case studies
+- /admin/profile — edit public profile, about, contact, resume, and social links
+
+Project records support ordered case-study sections, technologies, source/deployment/documentation links, media URLs, status, featured ordering, draft/published state, and current limitations. Media upload is not yet implemented; the current editor accepts URLs.
 
 ## Authentication
 The admin area uses GitHub OAuth. Only the GitHub account whose immutable numeric ID matches ADMIN_GITHUB_ID is permitted. Email/password login and public registration are disabled.
