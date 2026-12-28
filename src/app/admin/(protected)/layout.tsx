@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
+import { SignOutButton } from "@/components/admin/sign-out-button";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function ProtectedAdminLayout({
           <span>{session.user.email}</span>
         </div>
         <Link className="admin-exit-link" href="/">View public portfolio ↗</Link>
+        <SignOutButton />
       </aside>
       <main className="admin-main">{children}</main>
     </div>

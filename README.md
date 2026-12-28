@@ -10,7 +10,7 @@ A backend-focused engineering portfolio with evidence-led case studies and a pri
 - Better Auth with GitHub OAuth and a single-owner identity allowlist
 - Vercel for application hosting and deployment
 
-The public site and CMS are one application. Public pages are being moved to published database content. Admin mutations are designed to be authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
+The public site and CMS are one application. Public pages read published database content; admin mutations are authenticated, validated on the server, and handled through controller, service, and persistence layers. There is no separate Express API.
 
 ## Product and architecture documentation
 - [Information architecture](docs/architecture/information-architecture.md)

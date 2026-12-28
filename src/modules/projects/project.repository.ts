@@ -73,6 +73,14 @@ export async function getAdminProjectRecord(id: string): Promise<AdminProject | 
   return project ? mapProject(project) : null;
 }
 
+export async function getPublishedProjectRecordBySlug(slug: string): Promise<AdminProject | null> {
+  const project = await getPrisma().project.findFirst({
+    where: { slug, isPublished: true, archivedAt: null },
+    include: projectInclude,
+  });
+  return project ? mapProject(project) : null;
+}
+
 export async function listAdminProjectRecords(): Promise<AdminProject[]> {
   const projects = await getPrisma().project.findMany({
     where: { archivedAt: null },

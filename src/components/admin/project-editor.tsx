@@ -111,7 +111,7 @@ export function ProjectEditor({
     }));
   }
 
-  function updateLink(index: number, key: keyof LinkDraft, value: string) {
+  function updateLink<K extends keyof LinkDraft>(index: number, key: K, value: LinkDraft[K]) {
     setForm((current) => ({
       ...current,
       links: current.links.map((link, position) =>
@@ -120,7 +120,7 @@ export function ProjectEditor({
     }));
   }
 
-  function updateMedia(index: number, key: keyof MediaDraft, value: string) {
+  function updateMedia<K extends keyof MediaDraft>(index: number, key: K, value: MediaDraft[K]) {
     setForm((current) => ({
       ...current,
       media: current.media.map((media, position) =>
@@ -218,6 +218,31 @@ export function ProjectEditor({
         setNotice(publish ? "Project published." : "Project saved.");
         router.refresh();
       }
+    } catch {
+      setError("The request failed. Check the connection and try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function archiveProject() {
+    if (!initial || pending) return;
+    if (!window.confirm("Archive this project and remove it from public pages?")) return;
+
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/projects/" + initial.id, { method: "DELETE" });
+      const result = (await response.json()) as {
+        success: boolean;
+        error?: { message?: string };
+      };
+      if (!response.ok || !result.success) {
+        setError(result.error?.message ?? "The project could not be archived.");
+        return;
+      }
+      router.replace("/admin/projects");
+      router.refresh();
     } catch {
       setError("The request failed. Check the connection and try again.");
     } finally {
@@ -452,7 +477,7 @@ export function ProjectEditor({
                 <span>Link type</span>
                 <select
                   onChange={(event) =>
-                    updateLink(index, "kind", event.target.value)
+                    updateLink(index, "kind", event.target.value as ProjectLinkKindValue)
                   }
                   value={link.kind}
                 >
@@ -534,7 +559,7 @@ export function ProjectEditor({
                 <span>Media type</span>
                 <select
                   onChange={(event) =>
-                    updateMedia(index, "kind", event.target.value)
+                    updateMedia(index, "kind", event.target.value as ProjectMediaKindValue)
                   }
                   value={media.kind}
                 >
@@ -579,6 +604,14 @@ export function ProjectEditor({
           {notice ? <p className="admin-form-success">{notice}</p> : null}
         </div>
         <div className="editor-submit-actions">
+          {mode === "edit" ? (
+            <button className="editor-remove-button" disabled={pending} onClick={() => void archiveProject()} type="button">
+              Archive project
+            </button>
+          ) : null}
+          <button className="editor-secondary-button" disabled={pending} type="submit">
+            {pending ? "Saving…" : "Save changes"}
+          </button>
           <button className="editor-secondary-button" disabled={pending} onClick={() => void save(false)} type="button">
             {pending ? "Saving…" : "Save as draft"}
           </button>

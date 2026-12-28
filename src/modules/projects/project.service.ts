@@ -8,6 +8,7 @@ import {
   createProjectRecord,
   findProjectIdBySlug,
   getAdminProjectRecord,
+  getPublishedProjectRecordBySlug,
   listAdminProjectRecords,
   listPublishedProjectRecords,
   updateProjectRecord,
@@ -133,4 +134,20 @@ export async function archiveProject(id: string) {
     throw new AppError(404, "PROJECT_NOT_FOUND", "The requested project does not exist.");
   }
   return { id, archived: true };
+}
+
+ 
+export async function getPublishedPortfolioProjects() {
+  const { toPublicProject } = await import("./project.view");
+  const projects = await listPublishedProjectRecords();
+  return projects.map((project, index) => toPublicProject(project, index));
+}
+
+export async function getPublishedPortfolioProjectBySlug(slug: string) {
+  const { toPublicProject } = await import("./project.view");
+  const project = await getPublishedProjectRecordBySlug(slug);
+  if (!project) return null;
+  const published = await listPublishedProjectRecords();
+  const index = published.findIndex((item) => item.id === project.id);
+  return toPublicProject(project, Math.max(index, 0));
 }

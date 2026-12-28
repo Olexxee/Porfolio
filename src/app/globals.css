@@ -302,3 +302,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .editor-section-heading { align-items: flex-start; flex-direction: column; }
   .editor-submit { align-items: flex-start; flex-direction: column; }
 }
+
+.project-empty-state { padding: 28px 0; border-top: 1px solid var(--line-strong); color: var(--muted); font-size: 14px; }
+.contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.admin-signout { margin-top: 18px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); text-align: left; font-size: 11px; cursor: pointer; }
+.admin-signout:hover { color: var(--accent); }

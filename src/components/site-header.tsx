@@ -4,14 +4,14 @@ const navigation = [
   { label: "Work", href: "/#work" },
   { label: "Approach", href: "/#approach" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" }
+  { label: "Contact", href: "/#contact" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ name = "Olexxee" }: { name?: string }) {
   return (
     <header className="site-header">
-      <Link aria-label="Olexxee, home" className="wordmark" href="/">
-        <span className="wordmark-name">Olexxee</span>
+      <Link aria-label={name + ", home"} className="wordmark" href="/">
+        <span className="wordmark-name">{name}</span>
         <span className="wordmark-divider">/</span>
         <span className="wordmark-caption">Engineering</span>
       </Link>

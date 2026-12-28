@@ -3,24 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
 import { MarkdownContent } from "@/components/markdown-content";
-import { getProjectBySlug, projects } from "@/content/projects";
+import { getPublishedPortfolioProjectBySlug } from "@/modules/projects/project.service";
+
+export const dynamic = "force-dynamic";
 
 type WorkPageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
-
 export async function generateMetadata({ params }: WorkPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getPublishedPortfolioProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
   return { title: project.title, description: project.summary };
 }
 
 export default async function WorkDetailPage({ params }: WorkPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getPublishedPortfolioProjectBySlug(slug);
   if (!project) notFound();
 
   return (
@@ -39,12 +37,17 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
       <div className="case-study-body">
         <aside className="case-study-aside">Project notes / {project.number}</aside>
         <div>
+          <Reveal>
+            <section className="case-study-section"><h2>Overview</h2><MarkdownContent>{project.overview}</MarkdownContent></section>
+          </Reveal>
           {project.sections.map((section, index) => (
             <Reveal delay={index * 70} key={section.heading}>
               <section className="case-study-section"><h2>{section.heading}</h2><MarkdownContent>{section.body}</MarkdownContent></section>
             </Reveal>
           ))}
-          <Reveal><section className="limitation-note"><h2>Current status and limitations</h2><p>{project.currentLimitations}</p></section></Reveal>
+          {project.currentLimitations ? (
+            <Reveal><section className="limitation-note"><h2>Current status and limitations</h2><MarkdownContent>{project.currentLimitations}</MarkdownContent></section></Reveal>
+          ) : null}
           <Link className="back-link" href="/#work"><span aria-hidden="true">←</span> Back to selected work</Link>
         </div>
       </div>

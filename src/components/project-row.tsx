@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { PortfolioProject } from "@/content/projects";
+import type { PublicPortfolioProject } from "@/modules/projects/project.view";
 
-export function ProjectRow({ project }: { project: PortfolioProject }) {
+export function ProjectRow({ project }: { project: PublicPortfolioProject }) {
   return (
     <article className="project-row">
       <div className="project-index">
@@ -21,7 +21,7 @@ export function ProjectRow({ project }: { project: PortfolioProject }) {
         <Link className="text-link" href={"/work/" + project.slug}>Case study <span aria-hidden="true">↗</span></Link>
         {project.links.filter((link) => link.kind === "deployment").map((link) => (
           <a className="text-link text-link-muted" href={link.href} key={link.href} rel="noreferrer" target="_blank">
-            Deployment <span aria-hidden="true">↗</span>
+            {link.label} <span aria-hidden="true">↗</span>
           </a>
         ))}
       </div>

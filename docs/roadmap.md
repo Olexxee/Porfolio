@@ -39,11 +39,11 @@
 **Exit criteria:** CI passes, preview database schema is applied, admin authentication is configured and tested, and deployment procedure is documented.
 
 ## Phase 3 — Portfolio content management
-- [ ] Model and seed projects, technologies, media references, and publication state.
-- [ ] Implement project create, edit, archive, publish, unpublish, and ordering workflows.
+- [x] Model projects, technologies, media references, and publication state.\n- [x] Seed provisional projects as published only in the protected preview database, without overwriting owner edits.
+- [x] Implement project create, edit, archive, publish, and unpublish workflows through protected API routes and an admin editor.\n- [x] Add project ordering fields to the editor; bulk drag-and-drop ordering remains open.
 - [ ] Implement site profile and contact/social-link editing.
 - [ ] Validate all input on the server with Zod.
-- [ ] Keep public read queries restricted to published, non-archived content.
+- [x] Keep public read queries restricted to published, non-archived content.
 - [ ] Add cache invalidation/revalidation after publication changes.
 - [ ] Verify authorization, validation, and publication-boundary tests.
 

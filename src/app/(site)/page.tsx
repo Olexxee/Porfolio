@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { ProjectRow } from "@/components/project-row";
 import { Reveal } from "@/components/reveal";
-import { projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { MarkdownContent } from "@/components/markdown-content";
+import { getPublicSiteProfile } from "@/modules/site-profile/site-profile.service";
+import { getPublishedPortfolioProjects } from "@/modules/projects/project.service";
+
+export const dynamic = "force-dynamic";
 
 const approach = [
   { number: "01", title: "Model the real problem", body: "Start with the domain, its actors, constraints, and failure cases before choosing abstractions or endpoints." },
   { number: "02", title: "Make boundaries explicit", body: "Separate validation, application rules, persistence, and external integrations so behaviour remains testable and understandable." },
   { number: "03", title: "Verify what ships", body: "Use tests, deployment evidence, and clear status reporting. A successful build is not the same as an accepted user journey." }
 ];
+
 const capabilities = [
   { title: "Backend systems", skills: "Node.js · Express · Python · FastAPI · REST APIs" },
   { title: "Data and persistence", skills: "PostgreSQL · Prisma · SQLAlchemy · schema design" },
@@ -16,15 +20,20 @@ const capabilities = [
   { title: "Delivery and operations", skills: "Vercel · Render · Neon · GitHub Actions" }
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [profile, projects] = await Promise.all([
+    getPublicSiteProfile(),
+    getPublishedPortfolioProjects(),
+  ]);
+
   return (
     <main>
       <section aria-labelledby="hero-title" className="hero">
         <Reveal>
           <div>
-            <p className="eyebrow">{site.role}</p>
-            <h1 id="hero-title">{site.headline}</h1>
-            <p className="hero-copy">{site.introduction}</p>
+            <p className="eyebrow">{profile.roleTitle}</p>
+            <h1 id="hero-title">{profile.headline}</h1>
+            <p className="hero-copy">{profile.introduction}</p>
             <div className="hero-actions">
               <Link className="button-primary" href="#work">Explore selected work <span aria-hidden="true" className="button-arrow">↘</span></Link>
               <Link className="button-secondary" href="#contact">Get in touch</Link>
@@ -42,6 +51,7 @@ export default function HomePage() {
           </div>
         </Reveal>
       </section>
+
       <section aria-labelledby="work-title" className="section" id="work">
         <Reveal>
           <div className="section-heading">
@@ -52,10 +62,17 @@ export default function HomePage() {
             </div>
           </div>
         </Reveal>
-        <div className="project-list">
-          {projects.map((project, index) => <Reveal delay={index * 70} key={project.slug}><ProjectRow project={project} /></Reveal>)}
-        </div>
+        {projects.length > 0 ? (
+          <div className="project-list">
+            {projects.map((project, index) => <Reveal delay={index * 70} key={project.slug}><ProjectRow project={project} /></Reveal>)}
+          </div>
+        ) : (
+          <div className="project-empty-state">
+            <p>Selected work is being curated. Published case studies will appear here.</p>
+          </div>
+        )}
       </section>
+
       <section aria-labelledby="approach-title" className="section" id="approach">
         <Reveal>
           <div className="section-heading">
@@ -74,6 +91,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
       <section aria-labelledby="capabilities-title" className="section">
         <Reveal>
           <div className="section-heading">
@@ -92,19 +110,35 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
       <section aria-labelledby="about-title" className="section" id="about">
         <Reveal>
           <div className="about-layout">
             <div className="section-index">04 / About</div>
-            <div><h2 className="section-heading-title" id="about-title">Engineering beyond the happy path.</h2><p className="about-copy">{site.about}</p></div>
+            <div>
+              <h2 className="section-heading-title" id="about-title">Engineering beyond the happy path.</h2>
+              <MarkdownContent>{profile.aboutMarkdown}</MarkdownContent>
+            </div>
           </div>
         </Reveal>
       </section>
+
       <section aria-labelledby="contact-title" className="section" id="contact">
         <Reveal>
           <div className="contact-panel">
-            <div><p className="eyebrow">Contact</p><h2 id="contact-title">Have a problem worth solving?</h2><p>Explore the source, review the case studies, or reach out through GitHub.</p></div>
-            <a className="button-primary" href={site.githubUrl} rel="noreferrer" target="_blank">Connect on GitHub <span aria-hidden="true" className="button-arrow">↗</span></a>
+            <div>
+              <p className="eyebrow">Contact</p>
+              <h2 id="contact-title">Have a problem worth solving?</h2>
+              <p>Explore the source, review the case studies, or reach out directly.</p>
+            </div>
+            <div className="contact-actions">
+              {profile.contactEmail ? (
+                <a className="button-primary" href={"mailto:" + profile.contactEmail}>Email me <span aria-hidden="true" className="button-arrow">↗</span></a>
+              ) : (
+                <a className="button-primary" href={profile.githubUrl} rel="noreferrer" target="_blank">Connect on GitHub <span aria-hidden="true" className="button-arrow">↗</span></a>
+              )}
+              {profile.resumeUrl ? <a className="text-link" href={profile.resumeUrl} rel="noreferrer" target="_blank">View resume ↗</a> : null}
+            </div>
           </div>
         </Reveal>
       </section>
