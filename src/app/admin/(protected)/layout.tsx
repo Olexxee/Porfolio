@@ -17,6 +17,7 @@ export default async function ProtectedAdminLayout({
         <nav aria-label="Admin navigation" className="admin-navigation">
           <Link href="/admin">Overview</Link>
           <Link href="/admin/projects">Projects</Link>
+          <Link href="/admin/profile">Profile</Link>
         </nav>
         <div className="admin-account">
           <span>{session.user.name ?? "Authorized owner"}</span>
