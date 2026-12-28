@@ -19,7 +19,7 @@ The public site and CMS are one application. Public pages read published project
 - [Delivery roadmap](docs/roadmap.md)
 
 ## Local development
-Requirements: Node.js 24 or newer (below 27) and npm.
+Requirements: Node.js 24.x and npm.
 
 ```bash
 npm install
