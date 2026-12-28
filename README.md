@@ -50,6 +50,7 @@ Each selected project gets a dedicated case study. The protected admin area mana
 
 ## Documentation
 - [Information architecture and content model](docs/architecture/information-architecture.md)
+- [Editorial engineering visual direction](docs/design/visual-direction.md)
 - [Delivery roadmap](docs/roadmap.md)
 
 ## Development
