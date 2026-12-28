@@ -1,21 +1,18 @@
 import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { AppError } from "@/lib/app-error";
 import { getAuth, isAuthConfigured } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
 
-export async function requireAdmin() {
-  if (!isAuthConfigured()) {
-    redirect("/admin/login?setup=required");
-  }
+export async function getAdminSession() {
+  if (!isAuthConfigured()) return null;
 
   const session = await getAuth().api.getSession({
     headers: await headers(),
   });
 
-  if (!session) {
-    redirect("/admin/login");
-  }
+  if (!session) return null;
 
   const adminAccount = await getPrisma().account.findFirst({
     where: {
@@ -26,8 +23,31 @@ export async function requireAdmin() {
     select: { id: true },
   });
 
-  if (!adminAccount) {
-    redirect("/admin/login?error=unauthorized");
+  return adminAccount ? session : null;
+}
+
+export async function requireAdmin() {
+  if (!isAuthConfigured()) {
+    redirect("/admin/login?setup=required");
+  }
+
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  return session;
+}
+
+export async function requireAdminApi() {
+  if (!isAuthConfigured()) {
+    throw new AppError(
+      503,
+      "AUTH_NOT_CONFIGURED",
+      "Admin authentication has not been configured.",
+    );
+  }
+
+  const session = await getAdminSession();
+  if (!session) {
+    throw new AppError(401, "UNAUTHORIZED", "A valid owner session is required.");
   }
 
   return session;

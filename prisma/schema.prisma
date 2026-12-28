@@ -33,6 +33,7 @@ model Project {
   slug         String             @unique @db.VarChar(180)
   summary      String             @db.VarChar(320)
   overview     String             @db.Text
+  currentLimitations String?      @db.Text
   category     String             @db.VarChar(120)
   role         String?            @db.VarChar(160)
   status       ProjectStatus      @default(IN_PROGRESS)

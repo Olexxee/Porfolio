@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
+import { MarkdownContent } from "@/components/markdown-content";
 import { getProjectBySlug, projects } from "@/content/projects";
 
 type WorkPageProps = { params: Promise<{ slug: string }> };
@@ -40,7 +41,7 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
         <div>
           {project.sections.map((section, index) => (
             <Reveal delay={index * 70} key={section.heading}>
-              <section className="case-study-section"><h2>{section.heading}</h2><p>{section.body}</p></section>
+              <section className="case-study-section"><h2>{section.heading}</h2><MarkdownContent>{section.body}</MarkdownContent></section>
             </Reveal>
           ))}
           <Reveal><section className="limitation-note"><h2>Current status and limitations</h2><p>{project.currentLimitations}</p></section></Reveal>

@@ -245,3 +245,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .admin-page-heading { align-items: flex-start; flex-direction: column; }
   .admin-stat-grid { grid-template-columns: 1fr; }
 }
+
+.markdown-body { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.markdown-body p { margin: 0 0 16px; }
+.markdown-body ul, .markdown-body ol { display: grid; gap: 8px; padding-left: 22px; }
+.markdown-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.markdown-body code { padding: 2px 5px; background: #e9edf4; color: var(--ink); font-family: var(--font-technical), monospace; font-size: .88em; }
+.markdown-body pre { overflow-x: auto; padding: 18px; background: #e9edf4; }
+.markdown-body pre code { padding: 0; background: transparent; }
