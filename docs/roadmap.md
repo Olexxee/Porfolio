@@ -8,15 +8,15 @@
 - [ ] Review and classify existing image assets.
 - [x] Decide that the owner needs a protected content-management backend.
 - [x] Define a single-application direction: Next.js, PostgreSQL, Prisma, and Vercel.
-- [ ] Confirm visual direction and motion treatment.
+- [x] Confirm editorial engineering visual direction and document motion treatment.
 
 **Exit criteria:** approved information architecture, evidence-backed content inventory, and agreed visual direction.
 
 ## Phase 1 — Visual direction and design system
-- [ ] Explore distinct visual directions for the public portfolio.
+- [x] Select editorial engineering as the approved visual direction.
 - [ ] Select typography, color, spacing, layout, and interaction principles.
 - [ ] Define responsive behavior and accessibility requirements.
-- [ ] Specify slide-in/reveal motion, including reduced-motion behavior.
+- [x] Specify slide-in/reveal motion, including reduced-motion behavior.
 - [ ] Design representative desktop and mobile public pages.
 - [ ] Define a separate, restrained admin UI system.
 
