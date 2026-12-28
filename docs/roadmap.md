@@ -14,8 +14,8 @@
 
 ## Phase 1 — Visual direction and design system
 - [x] Select editorial engineering as the approved visual direction.
-- [ ] Select typography, color, spacing, layout, and interaction principles.
-- [ ] Define responsive behavior and accessibility requirements.
+- [x] Select typography, color, spacing, layout, and interaction principles.
+- [x] Define responsive behavior and accessibility requirements.
 - [x] Specify slide-in/reveal motion, including reduced-motion behavior.
 - [ ] Design representative desktop and mobile public pages.
 - [ ] Define a separate, restrained admin UI system.
