@@ -4,7 +4,7 @@
 - [x] Inspect the existing repository and legacy implementation.
 - [x] Establish backend-focused professional positioning.
 - [x] Define the main page hierarchy and case-study content model.
-- [ ] Verify which projects and technical claims are suitable for public presentation.
+- [x] Perform an initial source and Vercel deployment evidence audit for Logistic Hub, Keplex Academy, and LoveChat; publication claims still require browser and contribution verification.
 - [ ] Review and classify existing image assets.
 - [x] Decide that the owner needs a protected content-management backend.
 - [x] Define a single-application direction: Next.js, PostgreSQL, Prisma, and Vercel.
