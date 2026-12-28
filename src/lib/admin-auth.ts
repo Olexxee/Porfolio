@@ -21,7 +21,7 @@ export async function requireAdmin() {
     where: {
       userId: session.user.id,
       providerId: "github",
-      accountId: process.env.ADMIN_GITHUB_ID,
+      accountId: process.env.ADMIN_GITHUB_ID as string,
     },
     select: { id: true },
   });

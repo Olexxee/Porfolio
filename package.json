@@ -20,7 +20,8 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "auth:schema": "npx auth@latest generate"
+    "auth:schema": "npx auth@latest generate",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.32",
@@ -38,7 +39,7 @@
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
     "dotenv": "17.2.3",
-    "eslint": "10.17.0",
+    "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "prettier": "3.6.2",
     "prisma": "7.10.1",
