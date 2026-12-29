@@ -3,14 +3,14 @@
 ## Phase 0 — Discovery and information architecture
 - [x] Inspect the existing repository and legacy implementation.
 - [x] Establish backend-focused professional positioning.
-- [x] Define the main page hierarchy and case-study content model.
-- [x] Verify candidate projects and technical claims against repository documentation and selected source files.
+- [x] Define the main page hierarchy and public showcase content model.
+- [x] Review candidate projects and separate verified facts from claims requiring owner confirmation.
 - [ ] Review and classify existing image assets.
-- [x] Decide that the owner needs a protected content-management backend.
 - [x] Define a single-application direction: Next.js, PostgreSQL, Prisma, and Vercel.
 - [x] Agree the editorial engineering visual direction.
+- [x] Define a default-deny public disclosure policy for project internals.
 
-**Exit criteria:** approved information architecture, evidence-backed content inventory, and agreed visual direction. Asset review remains open.
+**Exit criteria:** approved information architecture, public-safe project inventory, and agreed visual direction. Asset review remains open.
 
 ## Phase 1 — Visual direction and design system
 - [x] Select typography, colour, spacing, layout, and interaction principles.
@@ -24,13 +24,13 @@
 
 ## Phase 2 — Full-stack foundation
 - [x] Initialize Next.js App Router with React and TypeScript.
-- [x] Configure PostgreSQL, Prisma 7, and a versioned initial migration.
-- [x] Apply the initial migration to the isolated Neon preview branch and verify the migration record and tables.
+- [x] Configure PostgreSQL, Prisma 7, and versioned migrations.
+- [x] Apply migrations to the isolated Neon preview branch.
 - [x] Establish server-only Prisma access using the Neon pooled runtime connection.
-- [x] Create a separate runtime role with read/write table access and no schema-create privilege.
+- [x] Create a least-privilege runtime database role.
 - [x] Add linting, type-checking, unit tests, and production build scripts.
 - [x] Add automated CI checks; the current PR check passed.
-- [x] Connect Vercel preview deployment and align function region with the Neon region.
+- [x] Connect Vercel preview deployment.
 - [x] Add Better Auth GitHub allowlist logic and protected admin route scaffolding.
 - [ ] Configure the Better Auth signing secret and GitHub OAuth application credentials.
 - [ ] Verify owner-only sign-in and unauthorized-account rejection end to end.
@@ -39,34 +39,38 @@
 **Exit criteria:** CI passes, preview database schema is applied, admin authentication is configured and tested, and deployment procedure is documented.
 
 ## Phase 3 — Portfolio content management
-- [x] Model projects, technologies, media references, and publication state.\n- [x] Seed provisional projects as published only in the protected preview database, without overwriting owner edits.
-- [x] Implement project create, edit, archive, publish, and unpublish workflows through protected API routes and an admin editor.\n- [x] Add project ordering fields to the editor; bulk drag-and-drop ordering remains open.
+- [x] Model projects, technologies, media references, and publication state.
+- [x] Seed provisional projects in the protected preview database without overwriting owner edits.
+- [x] Implement project create, edit, archive, publish, and unpublish workflows.
+- [x] Add project ordering fields to the editor.
 - [x] Implement site profile and contact/social-link editing.
 - [x] Validate all input on the server with Zod.
 - [x] Keep public read queries restricted to published, non-archived content.
 - [ ] Add cache invalidation/revalidation after publication changes and verify it in the browser.
 - [ ] Verify authorization, validation, and publication-boundary tests.
 
-**Exit criteria:** owner can safely manage portfolio content without editing source files; public visitors see published content only.
+**Exit criteria:** owner can manage portfolio content without editing source files; public visitors see published content only.
 
 ## Phase 4 — Public portfolio experience
 - [x] Build responsive navigation and initial page shell.
 - [x] Implement hero, selected work, engineering approach, skills, about, and contact sections.
-- [x] Build initial case-study routes for the audited project candidates.
+- [x] Build initial project showcase routes.
 - [x] Connect public pages to published database content.
-- [x] Replace public project fixtures with database-backed preview records; preview seed does not overwrite owner edits.
+- [x] Replace public project fixtures with database-backed preview records.
 - [ ] Verify responsive layouts, metadata, image optimization, accessibility, and performance.
 
 **Exit criteria:** public site is database-backed, accurate, responsive, and contains no unapproved placeholder claims.
 
-## Phase 5 — Project case studies and evidence
-- [x] Create a source-backed project evidence inventory.
+## Phase 5 — Product showcases and publication safety
+- [x] Define a product-showcase format that explains purpose without exposing implementation blueprints.
+- [x] Replace detailed public evidence notes with publication-safe project summaries.
 - [ ] Confirm personal contribution and collaboration boundaries for each project.
-- [ ] Browser-verify deployment links and record tested workflows.
-- [ ] Review and approve project screenshots and architecture diagrams.
-- [ ] Finalize selected case studies and public evidence links.
+- [ ] Browser-verify preview links and record exactly what was tested.
+- [ ] Review and approve project screenshots and short demonstrations.
+- [ ] Review all public repository documentation for commercially sensitive details.
+- [ ] Publish only approved product descriptions, previews, broad technology summaries, and project statuses.
 
-**Exit criteria:** every published case study is accurate, attributable, and independently inspectable.
+**Exit criteria:** every public project page is accurate, useful to a reviewer, and within the owner's disclosure boundary.
 
 ## Phase 6 — Quality, launch, and maintenance
 - [ ] Accessibility review.
