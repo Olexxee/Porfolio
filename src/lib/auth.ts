@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { getPrisma } from "@/lib/prisma";
+import { isAuthorizedGithubAdmin } from "@/lib/auth-policy";
 
 export function isAuthConfigured(): boolean {
   return Boolean(
@@ -48,9 +49,11 @@ function createAuthInstance() {
         const allowedId = process.env.ADMIN_GITHUB_ID;
 
         if (
-          source.oauth?.providerId !== "github" ||
-          !allowedId ||
-          String(githubId ?? "") !== allowedId
+          !isAuthorizedGithubAdmin(
+            source.oauth?.providerId,
+            githubId,
+            allowedId,
+          )
         ) {
           return {
             error: "admin_only",
