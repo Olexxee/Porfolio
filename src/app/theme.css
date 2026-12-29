@@ -1,0 +1,80 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #101318;
+  --surface: #171c24;
+  --ink: #f1f3f6;
+  --muted: #a4adbb;
+  --accent: #8da7ff;
+  --line: #303846;
+  --line-strong: #414c5d;
+}
+
+body {
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: 18px/1 var(--font-body), sans-serif;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease-editorial), background-color 220ms var(--ease-editorial), color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+}
+
+.theme-toggle:hover {
+  transform: rotate(-8deg);
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+:root[data-theme="dark"] .site-header {
+  border-color: rgba(65, 76, 93, 0.82);
+  background: rgba(16, 19, 24, 0.92);
+}
+
+:root[data-theme="dark"] .technology-list {
+  color: #a4adbb;
+}
+
+:root[data-theme="dark"] .admin-setup-note {
+  border-left-color: var(--accent);
+  background: #202a3d;
+  color: #c5cede;
+}
+
+:root[data-theme="dark"] .admin-login-button span {
+  color: #b7c5ff;
+}
+
+@media (max-width: 640px) {
+  .header-controls {
+    gap: 16px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .theme-toggle {
+    transition: none;
+  }
+}
