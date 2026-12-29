@@ -387,16 +387,15 @@ export function ProjectEditor({
       <div className="editor-section">
         <div className="editor-section-heading">
           <div>
-            <p className="admin-section-kicker">02 / Case study</p>
-            <h2>Engineering narrative</h2>
+            <p className="admin-section-kicker">02 / Private editorial notes</p>
+            <h2>Private notes</h2>
           </div>
           <button className="editor-add-button" onClick={addSection} type="button">
             + Add section
           </button>
         </div>
         <p className="editor-help">
-          Use Markdown for paragraphs, lists, and inline code. Do not include
-          confidential implementation details.
+          These notes are stored in the CMS for your reference and are not displayed on public project pages.
         </p>
         {form.sections.map((section, index) => (
           <fieldset className="editor-repeater" key={index}>
