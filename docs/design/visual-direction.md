@@ -18,14 +18,19 @@ The design should feel calm, deliberate, precise, and current. It should not rel
 - Avoid excessive font weights and all-caps paragraphs.
 
 ### Colour
-- Canvas: #F6F7F9
-- Primary ink: #171B24
-- Muted text: #626B7A
-- Accent: #3157C8
-- Rules: #DCE1E8 and #C8D0DC
+- Light canvas: #F6F7F9
+- Light primary ink: #171B24
+- Light muted text: #626B7A
+- Light accent: #3157C8
+- Light rules: #DCE1E8 and #C8D0DC
+- Dark canvas: #101318
+- Dark primary ink: #F1F3F6
+- Dark muted text: #A4ADBB
+- Dark accent: #8DA7FF
+- Dark rules: #303846 and #414C5D
 - White surfaces are reserved for contained admin panels and focused controls.
 
-Use the accent for navigation feedback, indexes, links, and small points of emphasis. Do not use large gradient fields, neon glow, or decorative colour blocks.
+Use the accent for navigation feedback, indexes, links, and small points of emphasis. Do not use large gradient fields, neon glow, or decorative colour blocks. Light is the default; the visitor can explicitly switch to dark mode. The choice is persisted in local storage.
 
 ### Layout and rhythm
 - Desktop content width: approximately 1240px.
@@ -43,6 +48,7 @@ Use the accent for navigation feedback, indexes, links, and small points of emph
 - Case-study pages with overview, engineering focus, system shape, and explicit limitations.
 - Capability list grouped by engineering responsibility rather than logo wall.
 - Contact section with one clear action.
+- Theme control available in desktop and mobile navigation.
 - Admin UI uses a separate, restrained workspace shell with a sidebar and functional data panels.
 
 ## Motion and interaction
@@ -55,11 +61,13 @@ The old site used AOS fade/reveal classes. The replacement reproduces the behavi
 - Content is visible by default. JavaScript progressively enhances the reveal; if JavaScript is unavailable, the content remains visible.
 - Respect prefers-reduced-motion and disable reveal transitions when requested.
 - No scroll-jacking, animated terminal backgrounds, parallax, or motion that delays reading.
+- Reveal wrappers must carry the .reveal class; without it, the pending/visible state selectors do not apply.
 
 ## Accessibility and responsive behaviour
 - Semantic landmarks and ordered headings.
 - Keyboard-operable navigation and controls.
-- Visible focus states and adequate contrast.
+- Visible focus states and adequate contrast in both themes.
+- Theme control exposes its next action through an accessible label and pressed state.
 - Meaningful link labels; external links identify their destination.
 - Mobile navigation uses a native disclosure element.
 - Test at narrow mobile, tablet, laptop, and wide desktop widths.
