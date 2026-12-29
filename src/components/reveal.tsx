@@ -39,5 +39,5 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     return () => observer.disconnect();
   }, [delay]);
 
-  return <div className={className} ref={elementRef}>{children}</div>;
+  return <div className={["reveal", className].filter(Boolean).join(" ")} ref={elementRef}>{children}</div>;
 }
