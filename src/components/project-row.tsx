@@ -18,7 +18,7 @@ export function ProjectRow({ project }: { project: PublicPortfolioProject }) {
         </ul>
       </div>
       <div className="project-actions">
-        <Link className="text-link" href={"/work/" + project.slug}>Case study <span aria-hidden="true">↗</span></Link>
+        <Link className="text-link" href={"/work/" + project.slug}>Project overview <span aria-hidden="true">↗</span></Link>
         {project.links.filter((link) => link.kind === "deployment").map((link) => (
           <a className="text-link text-link-muted" href={link.href} key={link.href} rel="noreferrer" target="_blank">
             {link.label} <span aria-hidden="true">↗</span>
