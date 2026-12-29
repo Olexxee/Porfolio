@@ -7,12 +7,11 @@ export type PublicPortfolioProject = {
   category: string;
   status: "In progress" | "Experimental" | "Completed" | "Planned";
   summary: string;
-  overview: string;
   technologies: string[];
   links: {
     label: string;
     href: string;
-    kind: "deployment" | "source" | "documentation" | "external";
+    kind: "deployment";
   }[];
   media: {
     url: string;
@@ -20,8 +19,6 @@ export type PublicPortfolioProject = {
     caption: string | null;
     kind: "image" | "video" | "diagram";
   }[];
-  sections: { heading: string; body: string }[];
-  currentLimitations: string;
 };
 
 const statusLabels = {
@@ -42,23 +39,21 @@ export function toPublicProject(
     category: project.category,
     status: statusLabels[project.status],
     summary: project.summary,
-    overview: project.overview,
     technologies: project.technologies,
-    links: project.links.map((link) => ({
-      label: link.label,
-      href: link.url,
-      kind: link.kind.toLowerCase() as PublicPortfolioProject["links"][number]["kind"],
-    })),
+    // Source, documentation, and arbitrary external links are private by default.
+    // Public project pages expose only owner-managed deployment previews.
+    links: project.links
+      .filter((link) => link.kind === "DEPLOYMENT")
+      .map((link) => ({
+        label: link.label,
+        href: link.url,
+        kind: "deployment" as const,
+      })),
     media: project.media.map((item) => ({
       url: item.url,
       altText: item.altText,
       caption: item.caption,
       kind: item.kind.toLowerCase() as PublicPortfolioProject["media"][number]["kind"],
     })),
-    sections: project.sections.map((section) => ({
-      heading: section.heading,
-      body: section.bodyMarkdown,
-    })),
-    currentLimitations: project.currentLimitations ?? "",
   };
 }
