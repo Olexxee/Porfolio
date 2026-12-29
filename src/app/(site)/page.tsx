@@ -58,7 +58,7 @@ export default async function HomePage() {
             <div className="section-index">01 / Selected work</div>
             <div>
               <h2 id="work-title">Systems built around real workflows.</h2>
-              <p>A small selection of projects, with the engineering context, implementation status, and evidence behind each one.</p>
+              <p>A selection of products, the problems they address, their current status, and approved previews.</p>
             </div>
           </div>
         </Reveal>
@@ -129,7 +129,7 @@ export default async function HomePage() {
             <div>
               <p className="eyebrow">Contact</p>
               <h2 id="contact-title">Have a problem worth solving?</h2>
-              <p>Explore the source, review the case studies, or reach out directly.</p>
+              <p>Explore product previews or reach out directly.</p>
             </div>
             <div className="contact-actions">
               {profile.contactEmail ? (
