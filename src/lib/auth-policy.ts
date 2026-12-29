@@ -3,7 +3,7 @@ export function isAuthorizedGithubAdmin(
   profileId: unknown,
   allowedGithubId: string | undefined,
 ): boolean {
-  if (providerId !== "github" || !allowedGithubId || !/^[1-9]\\d*$/.test(allowedGithubId)) {
+  if (providerId !== "github" || !allowedGithubId || !/^[1-9]\d*$/.test(allowedGithubId)) {
     return false;
   }
 
