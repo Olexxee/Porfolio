@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
-import { MarkdownContent } from "@/components/markdown-content";
 import { getPublishedPortfolioProjectBySlug } from "@/modules/projects/project.service";
 
 export const dynamic = "force-dynamic";
@@ -28,22 +27,28 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
           <p className="eyebrow">{project.category}</p>
           <h1>{project.title}</h1>
           <p>{project.summary}</p>
-          <div className="case-study-meta"><span>Status: {project.status}</span><span>{project.technologies.slice(0, 4).join(" · ")}</span></div>
-          <div className="case-study-links">
-            {project.links.map((link) => <a className="text-link" href={link.href} key={link.href} rel="noreferrer" target="_blank">{link.label} <span aria-hidden="true">↗</span></a>)}
+          <div className="case-study-meta">
+            <span>Status: {project.status}</span>
+            <span>{project.technologies.slice(0, 4).join(" · ")}</span>
           </div>
+          {project.links.length > 0 ? (
+            <div className="case-study-links">
+              {project.links.map((link) => (
+                <a className="text-link" href={link.href} key={link.href} rel="noreferrer" target="_blank">
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
         </header>
       </Reveal>
       <div className="case-study-body">
-        <aside className="case-study-aside">Project notes / {project.number}</aside>
+        <aside className="case-study-aside">Project / {project.number}</aside>
         <div>
-          <Reveal>
-            <section className="case-study-section"><h2>Overview</h2><MarkdownContent>{project.overview}</MarkdownContent></section>
-          </Reveal>
           {project.media.length > 0 ? (
             <Reveal>
-              <section aria-label="Project media" className="case-study-section">
-                <h2>Project visuals</h2>
+              <section aria-label="Product preview" className="case-study-section">
+                <h2>Product preview</h2>
                 <div style={{ display: "grid", gap: "24px" }}>
                   {project.media.map((item) => (
                     item.kind === "video" ? (
@@ -52,7 +57,7 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
                       </a>
                     ) : (
                       <figure key={item.url} style={{ margin: 0 }}>
-                        {/* External media URLs are owner-managed CMS content. */}
+                        {/* Media URLs are owner-managed CMS content and require publication approval. */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img alt={item.altText} loading="lazy" src={item.url} style={{ display: "block", height: "auto", width: "100%" }} />
                         {item.caption ? <figcaption style={{ color: "var(--muted)", fontSize: "12px", marginTop: "8px" }}>{item.caption}</figcaption> : null}
@@ -62,15 +67,9 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
                 </div>
               </section>
             </Reveal>
-          ) : null}
-          {project.sections.map((section, index) => (
-            <Reveal delay={index * 70} key={section.heading}>
-              <section className="case-study-section"><h2>{section.heading}</h2><MarkdownContent>{section.body}</MarkdownContent></section>
-            </Reveal>
-          ))}
-          {project.currentLimitations ? (
-            <Reveal><section className="limitation-note"><h2>Current status and limitations</h2><MarkdownContent>{project.currentLimitations}</MarkdownContent></section></Reveal>
-          ) : null}
+          ) : (
+            <p className="case-study-section">A product preview is not available yet.</p>
+          )}
           <Link className="back-link" href="/#work"><span aria-hidden="true">←</span> Back to selected work</Link>
         </div>
       </div>
