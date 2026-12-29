@@ -14,6 +14,12 @@ export type PublicPortfolioProject = {
     href: string;
     kind: "deployment" | "source" | "documentation" | "external";
   }[];
+  media: {
+    url: string;
+    altText: string;
+    caption: string | null;
+    kind: "image" | "video" | "diagram";
+  }[];
   sections: { heading: string; body: string }[];
   currentLimitations: string;
 };
@@ -42,6 +48,12 @@ export function toPublicProject(
       label: link.label,
       href: link.url,
       kind: link.kind.toLowerCase() as PublicPortfolioProject["links"][number]["kind"],
+    })),
+    media: project.media.map((item) => ({
+      url: item.url,
+      altText: item.altText,
+      caption: item.caption,
+      kind: item.kind.toLowerCase() as PublicPortfolioProject["media"][number]["kind"],
     })),
     sections: project.sections.map((section) => ({
       heading: section.heading,

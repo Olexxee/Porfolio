@@ -13,8 +13,12 @@ export const getPublicSiteProfile = cache(async () => {
     }),
   ]);
 
+  const publicSocialLinks = socialLinks.length
+    ? socialLinks.map((link) => ({ label: link.label, url: link.url }))
+    : [{ label: "GitHub", url: site.githubUrl }];
+
   const githubUrl =
-    socialLinks.find((link) => link.label.toLocaleLowerCase() === "github")?.url ??
+    publicSocialLinks.find((link) => link.label.toLocaleLowerCase() === "github")?.url ??
     site.githubUrl;
 
   if (!profile) {
@@ -27,6 +31,7 @@ export const getPublicSiteProfile = cache(async () => {
       contactEmail: null,
       resumeUrl: null,
       githubUrl,
+      socialLinks: publicSocialLinks,
     };
   }
 
@@ -39,5 +44,6 @@ export const getPublicSiteProfile = cache(async () => {
     contactEmail: profile.contactEmail,
     resumeUrl: profile.resumeUrl,
     githubUrl,
+    socialLinks: publicSocialLinks,
   };
 });

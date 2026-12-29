@@ -40,6 +40,29 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
           <Reveal>
             <section className="case-study-section"><h2>Overview</h2><MarkdownContent>{project.overview}</MarkdownContent></section>
           </Reveal>
+          {project.media.length > 0 ? (
+            <Reveal>
+              <section aria-label="Project media" className="case-study-section">
+                <h2>Project visuals</h2>
+                <div style={{ display: "grid", gap: "24px" }}>
+                  {project.media.map((item) => (
+                    item.kind === "video" ? (
+                      <a className="text-link" href={item.url} key={item.url} rel="noreferrer" target="_blank">
+                        {item.caption || item.altText} ↗
+                      </a>
+                    ) : (
+                      <figure key={item.url} style={{ margin: 0 }}>
+                        {/* External media URLs are owner-managed CMS content. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img alt={item.altText} loading="lazy" src={item.url} style={{ display: "block", height: "auto", width: "100%" }} />
+                        {item.caption ? <figcaption style={{ color: "var(--muted)", fontSize: "12px", marginTop: "8px" }}>{item.caption}</figcaption> : null}
+                      </figure>
+                    )
+                  ))}
+                </div>
+              </section>
+            </Reveal>
+          ) : null}
           {project.sections.map((section, index) => (
             <Reveal delay={index * 70} key={section.heading}>
               <section className="case-study-section"><h2>{section.heading}</h2><MarkdownContent>{section.body}</MarkdownContent></section>

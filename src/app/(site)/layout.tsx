@@ -33,7 +33,7 @@ export default async function PublicSiteLayout({
     <div className="site-frame">
       <SiteHeader name={profile.displayName} />
       {children}
-      <SiteFooter githubUrl={profile.githubUrl} name={profile.displayName} />
+      <SiteFooter socialLinks={profile.socialLinks} name={profile.displayName} />
     </div>
   );
 }

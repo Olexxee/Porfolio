@@ -1,9 +1,11 @@
+type FooterSocialLink = { label: string; url: string };
+
 export function SiteFooter({
   name = "Olexxee",
-  githubUrl = "https://github.com/Olexxee",
+  socialLinks = [{ label: "GitHub", url: "https://github.com/Olexxee" }],
 }: {
   name?: string;
-  githubUrl?: string;
+  socialLinks?: FooterSocialLink[];
 }) {
   return (
     <footer className="site-footer">
@@ -11,7 +13,13 @@ export function SiteFooter({
         <span className="footer-name">{name}</span>
         <span className="footer-note">Built with care and reviewed with evidence.</span>
       </div>
-      <a href={githubUrl} rel="noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Social links" style={{ display: "flex", flexWrap: "wrap", gap: "18px" }}>
+        {socialLinks.map((link) => (
+          <a href={link.url} key={link.label} rel="noreferrer" target="_blank">
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
       <span className="footer-year">© {new Date().getFullYear()}</span>
     </footer>
   );
