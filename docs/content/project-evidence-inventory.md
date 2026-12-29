@@ -1,92 +1,66 @@
-# Project evidence inventory
+# Public project showcase inventory
 
-**Audit date:** 28 December 2026  
-**Purpose:** Separate repository evidence, deployment evidence, and claims that still require owner confirmation before publication.
+**Purpose:** Maintain concise, publication-safe descriptions for the portfolio. This file is in a public repository and must not contain private engineering notes.
 
-A successful deployment is not proof of end-to-end acceptance. A README is not proof that every described workflow is currently reachable. Public copy must preserve these distinctions.
+The public portfolio is intended to show what each application is for, approved product previews, the owner's confirmed contribution, broad technologies, and honest project status. It is not intended to explain proprietary implementation.
 
 ## 1. Logistic Hub
 
 **Portfolio status:** In progress  
-**Candidate presentation:** Full-stack logistics platform with backend domain modelling as the primary technical story.
+**Public description:** A logistics platform intended to help customers arrange parcel delivery and help logistics operators coordinate service availability and fulfilment.
 
-### Repositories
-- Backend: https://github.com/Olexxee/Logistic-Hub — README snapshot 8a3c84e9aa4e8cad1915b24024eab1360e04abac.
-- Customer frontend: https://github.com/Olexxee/logistichub — README snapshot 61fb07601800062a1513139f0264d4c2378005f3.
-- Operations frontend: https://github.com/Olexxee/logistic-frontend — README snapshot f17af67fa53044426e20640568aba8c3677c0f00.
+**Preview:** Customer application: https://logistichub-ten.vercel.app  
+Operations application: https://logistic-frontend-peach.vercel.app
 
-### Evidence reviewed
-- Backend README documents Node.js 22, Express 5, PostgreSQL, Prisma 6, /api/v1, and the repository boundary between backend, customer frontend, and operational frontend.
-- Backend source audit docs/engineering/booking-delivery-lifecycle-source-audit.md (snapshot c2b9dd104e7257935a5f87c1686f0191226c9034) traces separate booking, delivery-leg, driver assignment, payment, and custody transitions.
-- Backend partner/custody topology audit docs/engineering/partner-custody-execution-topology.md (snapshot e7db540d5386a1248d804e7c63ad1d5e6fff961b) documents partner execution, custody handovers, hub intake, and recovery boundaries.
-- Customer README documents the React 19, TypeScript 5, Vite 7, and React Router 7 client and explicitly warns that source routes and deployment status do not prove release readiness.
-- Operations README documents the separate Admin, Driver Hub, Support, Partner, and Hub workspaces.
+**Technology summary:** Web application, Node.js backend, PostgreSQL, Prisma, and React-based interfaces.
 
-### Vercel deployment evidence
-- Customer project: logistichub, latest production deployment dpl_H4o8UzqdJSkkYQsYqpfJnApweavj, READY. Domain: https://logistichub-ten.vercel.app.
-- Operations project: logistic-frontend, latest production deployment dpl_E1ZikNsthqYwQU39xAMK7EYcaHBb, READY. Domain: https://logistic-frontend-peach.vercel.app.
-
-### Publication limits
-- Present the product as in progress.
-- Do not claim passenger rides are bookable merely because rides are in the documented product scope.
-- Do not imply that Vercel READY proves parcel booking, partner assignment, custody, payment, or settlement acceptance.
-- The user's exact personal contribution and any collaborative contributions still need explicit attribution.
+**Publication notes:**
+- Describe the product's purpose and show approved interface previews.
+- Do not imply that every booking, fulfilment, partner, payment, or operational workflow is complete.
+- Do not publish pricing rules, internal workflow details, data models, partner arrangements, operational controls, security design, infrastructure topology, or implementation-level diagrams.
+- Confirm the owner's exact contribution and any collaborative contributions before publication.
+- Verify each preview in a browser before presenting it as a working demo.
 
 ## 2. Keplex Academy
 
 **Portfolio status:** In progress  
-**Candidate presentation:** Registration and training backend with payment integrity and operational onboarding.
+**Public description:** A training and registration platform intended to help an academy present programmes, manage learner registration, and support the learner onboarding journey.
 
-### Repositories
-- Backend: https://github.com/Olexxee/keplex-registration-backend — README snapshot 20895ba6d84aa52b6540ef51c3a51babfe5cd1c2.
-- Frontend: https://github.com/Olexxee/kpx-academy — README snapshot 34811f3d575075400077a8bce04258462e4e5f6b.
+**Preview:** https://kpxacademy.com.ng
 
-### Evidence reviewed
-- Backend README documents Node.js, Express, Prisma, PostgreSQL, Zod, layered request handling, authentication, training programmes, registrations, payments, notifications, and administrative operations.
-- docs/registration-reentry-and-payment-recovery.md (snapshot e692f639c6c3451ecd7785d82ae2d229f503be49) documents active-registration uniqueness, PostgreSQL advisory locking, historical payment checks, and safe re-entry rules.
-- docs/payment-webhook-reconciliation.md (snapshot aac0d948d595c9132916d044fbdf14a96b232855) documents raw-body HMAC-SHA512 signature verification, server-side transaction verification, idempotent reconciliation, and the partial-refund boundary.
-- Email outbox test snapshot cc26517e29a4955684464b173740603466fb2351 exercises distinct claims, retry scheduling, dead-letter handling, and stale-job reclamation.
-- Frontend README describes programme management, registration, Telegram onboarding, and organization content, but its README also contains unrelated storefront features. Keep the portfolio story focused on the Academy registration journey.
+**Technology summary:** Web application, Node.js, Express, Prisma, PostgreSQL, and a React-based frontend.
 
-### Vercel deployment evidence
-- Vercel project: kpx-academy, latest production deployment dpl_4dqtg3AwWFFhTL1cQUGg86gbQXNz, READY.
-- Custom domain: https://kpxacademy.com.ng.
+**Publication notes:**
+- Keep the showcase focused on the Academy registration and training experience.
+- Do not claim live payment processing or end-to-end learner onboarding without current acceptance evidence.
+- Do not publish payment reconciliation details, webhook security design, internal registration controls, student information, or operational procedures.
+- Confirm the owner's exact contribution and any collaborative contributions before publication.
+- Verify the public preview and approved screenshots before publication.
 
-### Publication limits
-- Present the project as in progress.
-- READY is deployment status, not browser acceptance of registration, consent, payment, or onboarding.
-- Do not imply live Paystack payment processing without a separate verified live-mode acceptance record.
-- The user's exact personal contribution and any collaborative contributions still need explicit attribution.
-
-## 3. LoveChat backend
+## 3. LoveChat
 
 **Portfolio status:** Experimental  
-**Candidate presentation:** Backend prototype focused on message durability and recovery.
+**Public description:** An experimental messaging backend exploring reliable communication features for a future chat application.
 
-### Repositories
-- Backend: https://github.com/Olexxee/love-chat-backend — README snapshot 5a8abbf4c8df1dd6391c2a03bd7003ccb83d37b0.
-- Related mobile repository: https://github.com/Olexxee/lovechat — README snapshot 4d67aec2af22c45d4b7d972dedf5b33ce6ec9e85.
+**Preview:** No verified public application preview is currently approved.
 
-### Evidence reviewed
-- Backend source app/services/message.py (snapshot 4a1652de9a3236c3bff83aa6068462688c64a163) includes client message IDs, persisted delivery events, conversation locking for event ordering, read/deletion handling, and paginated history.
-- WebSocket route app/routes/websocket.py (snapshot 50a5be20028ef8c98ba0b059f2e98bacde507d60) authenticates the socket and checks conversation access before processing message actions.
-- tests/test_delivery_events.py (snapshot 4dfc0d42294416cca2276397c2b8ab7c86727250) tests message pagination and persisted message/read/delete event ordering.
-- The related mobile repository README remains the default Expo starter template. It is not evidence of a completed mobile client.
+**Technology summary:** Python backend and real-time communication technologies.
 
-### Deployment evidence
-- No verified Vercel or public application deployment was found in the Vercel project inventory.
+**Publication notes:**
+- Present this as an experimental backend project, not a completed messaging product.
+- Do not imply a completed mobile client or end-to-end user experience.
+- Do not publish internal message-processing, event-ordering, authorization, or data-persistence designs.
+- Confirm the owner's exact contribution before publication.
 
-### Publication limits
-- Title and describe this as a backend prototype, not a completed messaging product.
-- Do not link the starter mobile repository as a finished client.
-- Do not claim a public demo or end-to-end mobile acceptance.
-- The user's exact personal contribution still needs explicit attribution.
+## 4. Publication checklist
 
-## 4. Publication gates still open
+Before publishing or changing any project showcase:
+- Confirm the project status and the owner's personal contribution.
+- Confirm that the product description is accurate and commercially safe.
+- Verify the preview URL and the specific user journey being demonstrated.
+- Obtain approval for every screenshot, video, source link, and external link.
+- Redact personal, customer, partner, financial, and operational data from media.
+- Remove internal implementation details from public copy and public repository documentation.
+- Ensure no claim suggests a workflow is operational solely because source code or a deployment exists.
 
-Before publishing final case studies:
-- Confirm the exact role and contribution for each project; do not infer sole authorship from repository ownership.
-- Browser-test the Vercel application domains and record the date and tested user journey.
-- Review screenshots and classify existing assets; no image asset has yet been approved for public use.
-- Confirm which repositories and operational details may be shown publicly.
-- Confirm public display name, professional contact address, and resume destination.
+When uncertain whether a detail is safe to disclose, omit it. A concise product showcase is preferable to exposing a useful implementation blueprint.
